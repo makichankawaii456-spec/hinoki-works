@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Pension Refund Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool, calm and exact
+   IDEA the blue Japanese pension book and a refund remittance slip with a red seal
+   PICTURE the live refund slip: net amount large, a split bar of what you get now vs. tax you can reclaim
+   COLOUR white ground, pension-book blue #1f4fa3 band, seal red #c8102e accent, ink navy
+   TYPE Zen Kaku Gothic New for figures and titles + Inter for text
+   LAYOUT laptop: inputs left, slip right (sticky); phone: title, slip, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0f1b3d,#e8ecf6);--mute:light-dark(#4a5677,#a9b3cc);--blue:light-dark(#1f4fa3,#3d6fd0);--pale:light-dark(#eaf0fa,#141d38);--line:light-dark(#cfd8ea,#2a3658);--seal:light-dark(#c8102e,#ff5a6e);--panel:light-dark(#ffffff,#111a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-num{font-family:"Zen Kaku Gothic New",Inter,sans-serif;letter-spacing:-.02em}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hw{background:var(--bg);border-bottom:1px solid var(--line)}
+.hw .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px max(5vw,16px)}
+.hw a{color:var(--ink);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.hw .m{width:26px;height:26px;border-radius:6px;background:#24533f;color:#fff;display:grid;place-items:center;font:900 13px "Zen Kaku Gothic New",sans-serif}
+.hw span{color:var(--mute);font-size:14px}
+</style>
+<div class="hw"><div class="wrap" style="max-width:none">
+  <a href="../../"><span class="m" aria-hidden="true">檜</span>Hinoki Works</a>
+  <span>Free tools for life in Japan</span>
+</div></div>
+
+<style>
+.top{background:var(--blue);color:#fff;padding-block:28px 24px}
+.top h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;text-wrap:balance}
+.top p{margin:10px 0 0;max-width:62ch;color:#dbe5fb}
+.top .jp{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;opacity:.85}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Japan pension refund calculator <span class="jp">脱退一時金</span></h1>
+  <p>Estimate the Lump-sum Withdrawal Payment you can claim after leaving Japan, for Employees' Pension and National Pension, using the official FY2026 rates.</p>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.slipcol{order:-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.panel+.panel{margin-top:16px}
+.panel h2{margin:0 0 4px;font-size:22px}
+.panel .hint{margin:0 0 14px;color:var(--mute);font-size:14px}
+.tog{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px 16px;margin-top:12px}
+label.f{display:block;font-size:14px;font-weight:500}
+label.f span{display:block;margin-bottom:4px}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
+.in input,.in select{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;padding:10px 12px;width:100%;min-width:0}
+.in b{padding-right:12px;color:var(--mute);font-weight:500;white-space:nowrap}
+.in:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.off{opacity:.45;pointer-events:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets button,.reset{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--pale);color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.presets button:hover,.reset:hover{border-color:var(--blue)}
+.presets button:focus-visible,.reset:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+<main class="band"><div class="wrap main">
+<section aria-label="Your details">
+  <div class="panel">
+    <h2>Your situation</h2>
+    <p class="hint">Example values are filled in. Change them to match your payslips and pension record.</p>
+    <div class="presets" role="group" aria-label="Examples">
+      <button type="button" data-p="eng">Engineer, 3 years</button>
+      <button type="button" data-p="alt">English teacher, 2 years</button>
+      <button type="button" data-p="np">Student, National Pension</button>
+      <button type="button" class="reset" id="clear">Clear all</button>
+    </div>
+  </div>
+
+  <div class="panel" id="epPanel">
+    <label class="tog"><input type="checkbox" id="epOn" checked> Employees' Pension <span style="font-weight:500;color:var(--mute)">(厚生年金, through an employer)</span></label>
+    <div class="grid2" id="epFields">
+      <label class="f"><span>Months enrolled</span><div class="in"><input id="epM" type="number" inputmode="numeric" min="0" max="600" value="36"><b>months</b></div></label>
+      <label class="f"><span>Average monthly salary</span><div class="in"><input id="epS" type="number" inputmode="numeric" min="0" step="1000" value="400000"><b>yen</b></div></label>
+      <label class="f"><span>Bonuses per year (total)</span><div class="in"><input id="epB" type="number" inputmode="numeric" min="0" step="10000" value="600000"><b>yen</b></div></label>
+    </div>
+  </div>
+
+  <div class="panel" id="npPanel">
+    <label class="tog"><input type="checkbox" id="npOn"> National Pension <span style="font-weight:500;color:var(--mute)">(国民年金, paid yourself)</span></label>
+    <div class="grid2" id="npFields">
+      <label class="f"><span>Months fully paid</span><div class="in"><input id="npM" type="number" inputmode="numeric" min="0" max="600" value="12"><b>months</b></div></label>
+      <label class="f"><span>Fiscal year of your last payment</span><div class="in"><select id="npY"></select></div></label>
+      <label class="f"><span>Months with ¼ exemption</span><div class="in"><input id="npQ1" type="number" inputmode="numeric" min="0" value="0"><b>months</b></div></label>
+      <label class="f"><span>Months with ½ exemption</span><div class="in"><input id="npH" type="number" inputmode="numeric" min="0" value="0"><b>months</b></div></label>
+      <label class="f"><span>Months with ¾ exemption</span><div class="in"><input id="npQ3" type="number" inputmode="numeric" min="0" value="0"><b>months</b></div></label>
+    </div>
+    <p class="hint" style="margin:12px 0 0">Fully exempt months and student-deferral months do not count. A fiscal year runs April to March.</p>
+  </div>
+</section>
+
+<style>
+.slipcol{position:sticky;top:16px}
+@media(max-width:820px){.slipcol{position:static}}
+.slip{position:relative;background:var(--pale);border:1px solid var(--line);border-top:10px solid var(--blue);border-radius:10px;padding:22px 22px 18px;overflow:hidden}
+.slip .lbl{font-size:14px;color:var(--mute);margin:0}
+.fig-num{display:block;font-size:clamp(40px,6vw,64px);font-weight:900;line-height:1.05;margin:4px 0 2px;white-space:nowrap}
+.seal{position:absolute;right:18px;top:18px;width:74px;height:74px;border:3px solid var(--seal);color:var(--seal);border-radius:50%;display:grid;place-items:center;font:900 15px/1.05 "Zen Kaku Gothic New",sans-serif;text-align:center;transform:rotate(-12deg);opacity:.85}
+@media(max-width:480px){.seal{width:58px;height:58px;font-size:12px}}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--line);margin:16px 0 10px}
+.bar i{display:block;height:100%;transition:width .35s ease}
+.k{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px}
+.k s{width:12px;height:12px;border-radius:3px;display:block}
+.k .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.notes{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.notes p{margin:0}.notes p+p{margin-top:6px}
+.warn{color:var(--seal);font-weight:600}
+</style>
+<aside class="slipcol" aria-live="polite">
+  <div class="slip">
+    <div class="seal" aria-hidden="true">脱退<br>一時金</div>
+    <p class="lbl">Estimated payment you receive</p>
+    <span class="fig-num" id="net">¥0</span>
+    <p class="lbl" id="sub">after Japanese income tax withholding</p>
+    <div class="bar" role="img" id="barLbl" aria-label="Breakdown">
+      <i id="bEp" style="background:var(--blue)"></i><i id="bNp" style="background:#2f9e8f"></i><i id="bTax" style="background:var(--seal)"></i>
+    </div>
+    <div class="k">
+      <s style="background:var(--blue)"></s><span>Employees' Pension, after tax</span><span class="v" id="vEp">¥0</span>
+      <s style="background:#2f9e8f"></s><span>National Pension (not taxed)</span><span class="v" id="vNp">¥0</span>
+      <s style="background:var(--seal)"></s><span>Tax withheld (20.42%), reclaimable</span><span class="v" id="vTax">¥0</span>
+      <span></span><span style="font-weight:600">Total before tax</span><span class="v" id="vGross">¥0</span>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+</aside>
+</div></main>
+
+<style>
+.how{background:var(--pale);border-block:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:clamp(20px,3vw,40px)}
+.how h2,.more h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 10px}
+.sum{font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.sum div span:last-child{white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.on td{background:color-mix(in srgb,var(--blue) 14%,transparent);font-weight:600}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<section class="band how"><div class="wrap cols">
+  <div>
+    <h2>How your estimate is worked out</h2>
+    <p>Employees' Pension pays your average standard remuneration × a payment rate. The rate is half the 18.3% premium rate times a number set by your months enrolled, capped at 60 months. National Pension pays half the monthly premium of your last payment's fiscal year times the same kind of number.</p>
+    <div class="sum" id="work"></div>
+  </div>
+  <div>
+    <h2>Payment rates by months enrolled</h2>
+    <div class="scroll"><table id="rates"><thead><tr><th>Months enrolled</th><th class="n">Employees' rate</th><th class="n">National, FY2026</th></tr></thead><tbody></tbody></table></div>
+    <p style="font-size:14px;color:var(--mute)">For a last month of April 2021 or later. Your row is highlighted.</p>
+  </div>
+</div></section>
+
+<style>
+.more ul,.more ol{padding-left:1.2em;margin:0}
+.more li+li{margin-top:6px}
+.small{font-size:14px;color:var(--mute)}
+footer{padding-block:24px 40px}
+</style>
+<section class="band more"><div class="wrap cols">
+  <div>
+    <h2>Can you claim?</h2>
+    <ol>
+      <li>You do not have Japanese nationality.</li>
+      <li>You paid into Employees' or National Pension for at least 6 months.</li>
+      <li>Your total coverage is under 10 years. With 10 years or more you qualify for an old-age pension instead.</li>
+      <li>You no longer live in Japan, and you claim within <strong>2 years</strong> of moving out.</li>
+    </ol>
+    <p class="small">Claiming wipes out all the coverage periods it pays for. If you may come back, or your country has a pension agreement with Japan, check whether totalising periods would serve you better.</p>
+  </div>
+  <div>
+    <h2>Before you leave Japan</h2>
+    <ul>
+      <li>File the moving-out notice (転出届) at your city office.</li>
+      <li>Keep your basic pension number and the pension book or notice that shows it.</li>
+      <li>Keep a bank account in your own name, in Japan or abroad, for the payment.</li>
+      <li>To reclaim the 20.42% tax on Employees' Pension, appoint a tax agent (納税管理人) before you leave and file a return after the payment arrives.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Changes to watch</h2>
+    <ul>
+      <li>A 2025 pension law lets the government raise the cap from 5 to 8 years by cabinet order. It was not in force when this page was checked.</li>
+      <li>The same law will bar claims while a re-entry permit is still valid. The start date is set by cabinet order; confirm before you leave.</li>
+    </ul>
+    <p class="small">Rules checked 6 December 2026. This is an estimate, not advice; the Japan Pension Service decides the amount.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap small">
+  <p style="margin:0 0 10px">A free tool by <a href="../../">Hinoki Works</a> · <a href="../../#legal">特定商取引法に基づく表記</a> · <a href="../../#support">Contact</a></p>
+  Sources:
+  <a href="https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html">Japan Pension Service, 脱退一時金の制度</a> ·
+  <a href="https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20210401_01.html">National Pension amounts by fiscal year</a> ·
+  <a href="https://www.nenkin.go.jp/international/english/japanese-system/benefit/payment.html">Lump-sum Withdrawal Payments (English)</a> ·
+  <a href="https://www.nta.go.jp/english/taxes/individual/12005.htm">National Tax Agency, tax on lump-sum withdrawal payments</a> ·
+  <a href="https://www.tr.mufg.jp/houjin/jutaku/nnews/pdf/nnews_2025_146.pdf">Summary of the 2025 pension law (Japanese)</a>
+</div></footer>
+
+<script>
+{
+const NP_PREM={2026:17920,2025:17510,2024:16980,2023:16520,2022:16590,2021:16610};
+const EP_RATE={6:.5,12:1.1,18:1.6,24:2.2,30:2.7,36:3.3,42:3.8,48:4.4,54:4.9,60:5.5};
+const TAX=.2042, STD_MIN=88000, STD_MAX=650000, BONUS_MAX=3000000;
+const $=id=>document.getElementById(id);
+const yen=n=>'¥'+Math.round(n).toLocaleString('en-US');
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const tier=m=>m<6?0:Math.min(60,Math.floor(m/6)*6);
+const sel=$('npY');
+sel.innerHTML=Object.keys(NP_PREM).sort((a,b)=>b-a).map(y=>`<option value="${y}">FY${y} (Apr ${y}–Mar ${+y+1}) · ¥${NP_PREM[y].toLocaleString('en-US')}/mo</option>`).join('');
+const PRESETS={
+  eng:{epOn:true,epM:36,epS:400000,epB:600000,npOn:false},
+  alt:{epOn:true,epM:24,epS:250000,epB:0,npOn:true,npM:4,npY:2026,npQ1:0,npH:0,npQ3:0},
+  np:{epOn:false,npOn:true,npM:20,npY:2025,npQ1:0,npH:8,npQ3:0}
+};
+const FIELDS=['epOn','epM','epS','epB','npOn','npM','npY','npQ1','npH','npQ3'];
+function save(){try{const o={};FIELDS.forEach(f=>{const e=$(f);o[f]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem('lswp',JSON.stringify(o))}catch(e){}}
+function apply(o){FIELDS.forEach(f=>{if(o[f]===undefined)return;const e=$(f);if(e.type==='checkbox')e.checked=!!o[f];else e.value=o[f]})}
+function calc(){
+  const epOn=$('epOn').checked,npOn=$('npOn').checked;
+  $('epFields').classList.toggle('off',!epOn);$('npFields').classList.toggle('off',!npOn);
+  const epM=epOn?Math.floor(num('epM')):0;
+  const salary=num('epS'),bonus=Math.min(num('epB'),BONUS_MAX);
+  const std=salary?Math.min(STD_MAX,Math.max(STD_MIN,salary)):0;
+  const avg=std+bonus/12;
+  const et=tier(epM),rate=EP_RATE[et]||0;
+  const epGross=epOn?Math.floor(avg*rate):0,epTax=Math.floor(epGross*TAX),epNet=epGross-epTax;
+  const fy=+sel.value,prem=NP_PREM[fy];
+  const eff=npOn?num('npM')+num('npQ1')*.75+num('npH')*.5+num('npQ3')*.25:0;
+  const nt=tier(eff),npGross=npOn?prem/2*nt:0;
+  const net=epNet+npGross,gross=epGross+npGross;
+  $('net').textContent=yen(net);
+  $('vEp').textContent=yen(epNet);$('vNp').textContent=yen(npGross);$('vTax').textContent=yen(epTax);$('vGross').textContent=yen(gross);
+  const w=x=>gross?(x/gross*100).toFixed(2)+'%':'0';
+  $('bEp').style.width=w(epNet);$('bNp').style.width=w(npGross);$('bTax').style.width=w(epTax);
+  $('barLbl').setAttribute('aria-label',`Employees' Pension after tax ${yen(epNet)}, National Pension ${yen(npGross)}, tax withheld ${yen(epTax)}`);
+  const n=[];
+  const totalM=epM+(npOn?num('npM')+num('npQ1')+num('npH')+num('npQ3'):0);
+  if(totalM>=120)n.push('<p class="warn">With 10 years or more of coverage you cannot claim the lump sum; you qualify for an old-age pension instead.</p>');
+  if(epOn&&epM>0&&epM<6)n.push('<p class="warn">Employees\' Pension needs at least 6 months.</p>');
+  if(npOn&&eff>0&&eff<6)n.push('<p class="warn">National Pension needs at least 6 counted months.</p>');
+  if(epM>60||eff>60)n.push('<p>Only 60 months are paid for, but claiming cancels all your months.</p>');
+  if(epOn&&salary>STD_MAX)n.push('<p>Your salary is above the top standard remuneration grade, so ¥650,000 is used.</p>');
+  if(epTax)n.push(`<p>You can get the ${yen(epTax)} tax back by filing a Japanese tax return through a tax agent.</p>`);
+  if(!gross&&!n.length)n.push('<p>Turn on a pension type and enter at least 6 months to see an estimate.</p>');
+  $('notes').innerHTML=n.join('');
+  $('work').innerHTML=[
+    epOn?`<div><span>Average standard remuneration</span><span>${yen(std)} + ${yen(bonus)} ÷ 12 = ${yen(avg)}</span></div><div><span>Employees' rate for ${epM} months (counts as ${et})</span><span>× ${rate.toFixed(1)}</span></div><div><span>Employees' Pension before tax</span><span>${yen(epGross)}</span></div>`:'',
+    npOn?`<div><span>Counted National Pension months</span><span>${+eff.toFixed(2)} → ${nt}</span></div><div><span>FY${fy} premium ÷ 2 × ${nt}</span><span>${yen(prem)} ÷ 2 × ${nt} = ${yen(npGross)}</span></div>`:'',
+    `<div><span>You receive now</span><span>${yen(net)}</span></div>`
+  ].join('');
+  const ht=Math.max(et,nt);
+  $('rates').tBodies[0].innerHTML=Object.keys(EP_RATE).map(Number).map(t=>`<tr class="${t===ht?'on':''}"><td>${t===60?'60 or more':t+'–'+(t+5)}</td><td class="n">${EP_RATE[t].toFixed(1)}</td><td class="n">${yen(NP_PREM[2026]/2*t)}</td></tr>`).join('');
+  save();
+}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('lswp'))}catch(e){}
+if(saved)apply(saved);
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{apply(PRESETS[b.dataset.p]);calc()}));
+$('clear').addEventListener('click',()=>{apply({epOn:true,epM:'',epS:'',epB:'',npOn:false,npM:'',npQ1:0,npH:0,npQ3:0});calc()});
+calc();
+}
+</script>
+</body>
+</html>
