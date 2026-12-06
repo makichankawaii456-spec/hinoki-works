@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinoki Works</title>
+<meta name="description" content="Hinoki Works makes practical digital templates and business Japanese study materials, delivered as instant downloads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop, calm and well made
+   IDEA a small Japanese workshop: hinoki boards, joinery, a stamped maker's mark
+   PICTURE planed hinoki boards stacked like a workbench, grain drawn in fine lines, the maker's seal on top
+   COLOUR white ground, hinoki wood #e7c98f field, cypress green #24533f, ink #1c2420
+   TYPE Zen Kaku Gothic New for titles + Inter for text
+   LAYOUT laptop: title and offer left, boards right; phone: title, boards, offer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121714);--ink:light-dark(#1c2420,#ebe7de);--mute:light-dark(#56615a,#a9b2aa);--wood:light-dark(#e7c98f,#5c4a2c);--wood2:light-dark(#d9b26c,#6e5833);--green:light-dark(#24533f,#7fc4a3);--line:light-dark(#e3ddcf,#2b332e);--panel:light-dark(#faf6ee,#1a201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--green)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin-inline:auto}
+.todo{background:#fff3a6;color:#3a2f00;padding:0 4px;border-radius:3px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:900 20px "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-decoration:none}
+.mark{width:30px;height:30px;border-radius:6px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:15px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:500;display:inline-block;padding:8px 0}
+nav ul a:hover{color:var(--green)}
+</style>
+<nav><div class="wrap" style="padding-inline:0">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">檜</span>Hinoki Works</a>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#support">Support</a></li>
+    <li><a href="#legal">Legal</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:900;text-wrap:balance}
+.hero p{font-size:18px;color:var(--mute);max-width:52ch;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--green);color:#fff}
+.btn.s{border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.boards{width:100%;height:auto;display:block}
+</style>
+<header id="top" class="band"><div class="wrap hero">
+  <div>
+    <h1>Small digital tools, made with a craftsman's care in Japan</h1>
+    <p>Hinoki Works makes practical spreadsheet and PDF templates, and business Japanese materials for people who work with Japanese companies. Every product is an instant download.</p>
+    <div class="cta"><a class="btn p" href="#products">See the products</a><a class="btn s" href="#support">Contact us</a></div>
+  </div>
+  <svg class="boards" viewBox="0 0 520 380" role="img" aria-label="Stacked hinoki boards with the Hinoki Works mark">
+    <defs>
+      <linearGradient id="wg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--wood)"/><stop offset="1" style="stop-color:var(--wood2)"/></linearGradient>
+      <g id="grain" style="fill:none;stroke:var(--wood2);stroke-width:1.4;opacity:.7"><path d="M10 14c80-8 160 10 250 2s160-6 230 4"/><path d="M10 30c90 6 170-8 260 0s150 8 220-2"/><path d="M10 46c70-4 150 8 240 2s170-8 240 2"/></g>
+    </defs>
+    <ellipse cx="260" cy="352" rx="230" ry="14" style="fill:var(--line)"/>
+    <g transform="translate(30 270)"><rect width="460" height="64" rx="6" fill="url(#wg)"/><use href="#grain"/><rect y="56" width="460" height="8" rx="3" style="fill:var(--wood2)"/></g>
+    <g transform="translate(60 200)"><rect width="400" height="64" rx="6" fill="url(#wg)"/><use href="#grain" transform="scale(.82 1)"/><rect y="56" width="400" height="8" rx="3" style="fill:var(--wood2)"/></g>
+    <g transform="translate(90 130)"><rect width="340" height="64" rx="6" fill="url(#wg)"/><use href="#grain" transform="scale(.7 1)"/><rect y="56" width="340" height="8" rx="3" style="fill:var(--wood2)"/></g>
+    <g transform="translate(206 40) rotate(-6 54 54)"><rect width="108" height="108" rx="14" style="fill:var(--green)"/><text x="54" y="72" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-weight="900" font-size="56" fill="#fff">檜</text></g>
+  </svg>
+</div></header>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.sec-h{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0 0 14px;color:var(--mute)}
+.card ul{margin:0 0 16px;padding-left:1.1em}
+.card .meta{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.price{font-weight:600;white-space:nowrap}
+.tag{color:var(--green);font-weight:600;white-space:nowrap}
+</style>
+<section id="products" class="band alt"><div class="wrap">
+  <h2 class="sec-h">Products</h2>
+  <p class="lede">Our first products launch in early 2027. Each one is a digital file you download right after purchase; nothing is shipped.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Spreadsheet and PDF templates</h3>
+      <p>Ready-to-use files for individuals and small businesses in English-speaking countries.</p>
+      <ul><li>Budget and expense trackers</li><li>Work and project trackers</li><li>Printable planners (PDF)</li></ul>
+      <div class="meta"><span class="price">US$5 to US$30</span><span class="tag">Launching soon</span></div>
+    </article>
+    <article class="card">
+      <h3>Business Japanese by industry</h3>
+      <p>For engineers and buyers who work with Japanese companies. The first set covers the semiconductor industry.</p>
+      <ul><li>Glossary with readings and English</li><li>Example sentences from real work situations</li><li>Email phrases and flashcard decks</li></ul>
+      <div class="meta"><span class="price">US$10 to US$30</span><span class="tag">Launching soon</span></div>
+    </article>
+    <article class="card">
+      <h3>Free tools for life in Japan</h3>
+      <p>English calculators for Japanese systems that foreign residents often find hard to read about.</p>
+      <ul><li>Pension refund (lump-sum withdrawal) calculator</li><li>More tools in preparation</li></ul>
+      <div class="meta"><span class="price">Free</span><span class="tag">Coming soon</span></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{border-left:4px solid var(--wood2);padding:4px 0 4px 16px}
+.steps b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--mute)}
+</style>
+<section id="how" class="band"><div class="wrap">
+  <h2 class="sec-h">How it works</h2>
+  <p class="lede">Buying takes a minute, and you keep the files.</p>
+  <ol class="steps">
+    <li><b>Choose a product</b><span>Each product page lists the files, formats and the price in US dollars before you pay.</span></li>
+    <li><b>Pay securely</b><span>Payment runs through Stripe's checkout. Hinoki Works never sees or stores your card number.</span></li>
+    <li><b>Download at once</b><span>You get a download link right after payment, and a copy by email.</span></li>
+    <li><b>Use it anywhere</b><span>Files open in Excel or Google Sheets, any PDF reader, or Anki for flashcards.</span></li>
+  </ol>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:clamp(20px,3vw,40px)}
+.two h3{font-size:22px;margin-bottom:8px}
+.two p{margin:0 0 10px}
+</style>
+<section id="support" class="band alt"><div class="wrap two">
+  <div>
+    <h2 class="sec-h">Support</h2>
+    <p>Questions about a product, a download that will not open, or a business order: write to us and we reply within two business days (Japan time).</p>
+    <p>Email: <span class="todo">要入力：サポート用メールアドレス</span></p>
+  </div>
+  <div>
+    <h3>Refund policy</h3>
+    <p>Because products are digital files delivered at once, we do not offer refunds for a change of mind. If a file is broken, will not open, or is clearly not as described, contact us within 14 days of purchase and we will send a working file or refund you in full.</p>
+    <h3 style="margin-top:18px">Privacy</h3>
+    <p>We use your email address only to deliver your purchase and answer your questions. Card payments are handled by Stripe; we do not receive your card details.</p>
+  </div>
+</div></section>
+
+<style>
+.legal h2{font-size:clamp(24px,3vw,30px);margin-bottom:6px}
+.legal .scroll{overflow-x:auto}
+.legal table{border-collapse:collapse;width:100%;font-size:15px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.legal th{width:14em;font-weight:600;background:var(--panel)}
+@media(max-width:600px){.legal th,.legal td{display:block;width:auto}.legal th{border-bottom:0;padding-bottom:2px}.legal td{padding-top:2px}}
+</style>
+<section id="legal" class="band legal" lang="ja"><div class="wrap">
+  <h2>特定商取引法に基づく表記</h2>
+  <p class="lede" lang="en">Legal notice required for sales in Japan (Act on Specified Commercial Transactions).</p>
+  <div class="scroll"><table>
+    <tr><th>販売事業者</th><td><span class="todo">要入力：氏名（屋号 Hinoki Works）</span></td></tr>
+    <tr><th>運営責任者</th><td><span class="todo">要入力：氏名</span></td></tr>
+    <tr><th>所在地</th><td>請求があった場合には遅滞なく開示いたします。</td></tr>
+    <tr><th>電話番号</th><td>請求があった場合には遅滞なく開示いたします。</td></tr>
+    <tr><th>メールアドレス</th><td><span class="todo">要入力：サポート用メールアドレス</span></td></tr>
+    <tr><th>販売価格</th><td>各商品ページに表示した価格（米ドル建て）</td></tr>
+    <tr><th>商品代金以外の必要料金</th><td>なし。インターネット接続にかかる通信料はお客様のご負担となります。</td></tr>
+    <tr><th>支払方法</th><td>クレジットカードほか、決済画面に表示される方法</td></tr>
+    <tr><th>支払時期</th><td>ご注文時にお支払いが確定します。</td></tr>
+    <tr><th>商品の引渡時期</th><td>決済完了後、すぐにダウンロードいただけます。</td></tr>
+    <tr><th>返品・キャンセル</th><td>デジタル商品の性質上、お客様都合による返品・返金はお受けしておりません。ファイルの不具合や説明と明らかに異なる場合は、購入後14日以内にご連絡いただければ、正常なファイルの送付または全額返金にて対応いたします。</td></tr>
+    <tr><th>動作環境</th><td>Microsoft Excel または Google スプレッドシート、PDF閲覧ソフト、Anki（単語カード）</td></tr>
+  </table></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<footer class="band" style="padding-block:24px 32px"><div class="wrap">
+  <span>© 2026 Hinoki Works</span>
+  <span><a href="#legal">特定商取引法に基づく表記</a> · <a href="#support">Refunds and privacy</a></span>
+</div></footer>
+
+</body>
+</html>
